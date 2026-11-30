@@ -18,7 +18,7 @@ on:
       
   schedule:
     # At 1:05 on Mon, Tue, Wed, Thr, Fri (MEST: run is 4 hour delayed: --> 4:35) -> Wintertime
-    - cron: "05 2 * * 1,2,3,4,5"
+    - cron: "55 2 * * 1,2,3,4,5"
       timezone: "Asia/Dubai" # +4
       #timezone: "Europe/Berlin"
 
@@ -43,7 +43,7 @@ jobs:
           echo "Start Nightly ..."
 
           uname -o
-          echo "Date: $date"
+          echo "Date:" date
           echo ""
 
           export GPG_PASSPHRASE=${{secrets.GPG_PASSPHRASE}}
