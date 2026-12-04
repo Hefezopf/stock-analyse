@@ -52,14 +52,14 @@ jobs:
           git config user.email ${{secrets.MAIL_ADRESS}}
           git config user.name "Markus Hopf"
           git add config/stock_symbols.txt
-          git commit -am "Github Sorting Result ${{github.event_name}} ${{github.event.action}}" --allow-empty
+          git commit -am "Github Testing Result ${{github.event_name}} ${{github.event.action}}" --allow-empty
           git push
 
       - name: Invoke workflow Sort
         uses: benc-uk/workflow-dispatch@v1
         with:
           workflow: sort.workflow.yml
-          inputs: '{ "message": "blah blah", "something": true }'
+          #inputs: '{ "message": "blah blah", "something": true }'
           wait-for-completion: true
 
     #   - name: Send result via email
