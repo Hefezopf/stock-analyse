@@ -1,0 +1,54 @@
+name: Informer+Nightly
+
+# Controls when the action will run. 
+on:
+  # Can be triggered with cURL
+  repository_dispatch:
+    types: [informer_nightly]
+
+  # Can be triggered manually
+  workflow_dispatch:
+    inputs:
+      symbolParam:
+        description: 'DUMMY - XXX. Informer+Nightly!'
+        required: false
+        default: 'XXX'
+
+  schedule:
+    # At 00:01 on Sun, Mon, Tue, Wed, Thr (MEST: run is 2 hour delayed: --> 2:01) -> Wintertime
+    - cron: "1 0 * * 1,2,3,4,5"
+#      timezone: "Asia/Dubai" # +4
+      timezone: "Europe/Berlin"
+
+# A workflow run is made up of one or more jobs that can run sequentially or in parallel
+jobs:
+  # This workflow contains a single job called "build"
+  build:
+    # The type of runner that the job will run on
+    runs-on: ubuntu-26.04
+    #runs-on: ubuntu-slim
+
+    # Steps represent a sequence of tasks that will be executed as part of the job
+    steps:
+      # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+
+      # Runs a set of commands using the runners shell
+      - name: Invoke workflow InformerData
+        uses: benc-uk/workflow-dispatch@v1
+        with:
+          workflow: informerData.workflow.yml
+          #inputs: '{ "message": "blah blah", "something": true }'
+          wait-for-completion: true
+          wait-timeout-seconds: 7200 # 2 hours
+
+      - name: Invoke workflow Nightly
+        uses: benc-uk/workflow-dispatch@v1
+        with:
+          workflow: nightly.workflow.yml
+          #inputs: '{ "message": "blah blah", "something": true }'
+          #wait-for-completion: true
+          #wait-timeout-seconds: 7200 # 2 hours
+  
