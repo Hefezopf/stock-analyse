@@ -42,7 +42,8 @@ jobs:
           echo "Start Nightly ..."
 
           uname -o
-          echo "Date:" date
+          echo "Date:"
+          date
           echo ""
 
           export GPG_PASSPHRASE=${{secrets.GPG_PASSPHRASE}}
@@ -112,7 +113,7 @@ jobs:
           git push
                 
       - name: Send result via email
-        uses: dawidd6/action-send-mail@v22
+        uses: dawidd6/action-send-mail@v24
         with:
           server_address: smtp.ionos.de
           server_port: 465
