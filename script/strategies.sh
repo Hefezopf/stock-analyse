@@ -340,11 +340,8 @@ StrategieOverratedHighHorizontalMACD() {
         _MACDQuoteListParam="${_MACDQuoteListParam//,/}"
 
         valueMACDLast_2=$(echo "${_MACDQuoteListParam}" | cut -d ' ' -f 73)
-        #echo "##neu73:valueMACDLast_2=${valueMACDLast_2}"
         valueMACDLast_1=$(echo "${_MACDQuoteListParam}" | cut -d ' ' -f 74)
-        #echo "##neu74:valueMACDLast_1=${valueMACDLast_1}"
         valueMACDLast_0=$(echo "${_MACDQuoteListParam}" | cut -d ' ' -f 75)
-        #echo "##neu75:valueMACDLast_0=${valueMACDLast_0}"
 
         isMACDHorizontalAlarm=false
         # Check if MACD is horizontal?
@@ -397,13 +394,9 @@ StrategieUnderratedLowHorizontalMACD() {
         #echo "_MACDQuoteListParam=${_MACDQuoteListParam}"  
 
         valueMACDLast_3=$(echo "${_MACDQuoteListParam}" | cut -d ' ' -f 72)
-        #echo "valueMACDLast_3=${valueMACDLast_3}"  
-        valueMACDLast_2=$(echo "${_MACDQuoteListParam}" | cut -d ' ' -f 73)
-        #echo "valueMACDLast_2=${valueMACDLast_2}"  
+        valueMACDLast_2=$(echo "${_MACDQuoteListParam}" | cut -d ' ' -f 73) 
         valueMACDLast_1=$(echo "${_MACDQuoteListParam}" | cut -d ' ' -f 74)
-        #echo "valueMACDLast_1=${valueMACDLast_1}" 
-        valueMACDLast_0=$(echo "${_MACDQuoteListParam}" | cut -d ' ' -f 75)
-        #echo "valueMACDLast_0=${valueMACDLast_0}" 
+        valueMACDLast_0=$(echo "${_MACDQuoteListParam}" | cut -d ' ' -f 75) 
 
         isMACDHorizontalAlarm1=false
         isMACDHorizontalAlarm2=false
@@ -419,7 +412,6 @@ StrategieUnderratedLowHorizontalMACD() {
         # Check if MACD is horizontal?
         # BeforeLast Value
         difference=$(echo "$valueMACDLast_1 $valueMACDLast_2" | awk '{print ($1 - $2)}')
-        #difference=$(echo "scale=3;$valueMACDLast_1-$valueMACDLast_2" | bc)
 
         isNegativ=${difference:0:1}
         # Negativ -> down
@@ -546,7 +538,6 @@ StrategieOverratedXHighStochastic() {
         value5="${5:1:2}"
         value6="${6:1:2}"
         value7="${7:1:2}"
-        #echo "---value1:$value1---value2:$value2"
 
         # revsers digits '18' will be '81'
         value1=$(echo "$value1" | awk '{ for(i = length; i!=0; i--) x = x substr($0, i, 1);} END {print x}')

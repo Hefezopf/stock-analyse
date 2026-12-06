@@ -144,15 +144,9 @@ CurlSymbolName() {
     _sleepParam=$3
     _symbolNameParam=$4
 
-
-#ttt=$(curl -c "'$COOKIES_FILE'" -s --location --request POST 'https://api.openfigi.com/v3/mapping' --header 'Content-Type: application/json' --header "'$X_OPENFIGI_APIKEY'" --data '[{"idType":"TICKER", "idValue":"'"${_symbolParam}"'"}]')
-#echo "-------ttt:$ttt"
-
-
     symbolName="$_symbolNameParam"
     if [ ! "${#symbolName}" -gt 1 ]; then
         symbolName=$(curl -c "'$COOKIES_FILE'" -s --location --request POST 'https://api.openfigi.com/v3/mapping' --header 'Content-Type: application/json' --header "'$X_OPENFIGI_APIKEY'" --data '[{"idType":"TICKER", "idValue":"'"${_symbolParam}"'"}]' | jq '.[0].data[0].name')
-#echo "-------symbolName:$symbolName"
         if ! [ "$symbolName" ]; then
             symbolName="\"XXXXXX\"" 
         fi
@@ -286,8 +280,6 @@ WriteComdirectUrlAndStoreFileList() {
         {    
             ID_NOTATION_STORE_FOR_NEXT_TIME=$_id_notation
             # Hover Chart (result overview page)
-# No ID?            
-            #echo "<img alt='' loading='lazy' style='display:none;position:fixed;top:25%;left:20%;transform:scale(1.5);border:1px solid;' src='https://charts.comdirect.de/charts/rebrush/design_big.chart?AVG1=95&AVG2=38&AVG3=18&AVGTYPE=simple&IND0=SST&IND1=RSI&IND2=MACD&LCOLORS=5F696E&TYPE=MOUNTAIN&LNOTATIONS=$_id_notation&TIME_SPAN=10D'>"
             echo "<img id='imgToReplace$_symbolParam' alt='' loading='lazy' style='display:none;position:fixed;top:25%;left:20%;transform:scale(1.5);border:1px solid;' src='https://charts.comdirect.de/charts/rebrush/design_big.chart?AVG1=95&AVG2=38&AVG3=18&AVGTYPE=simple&IND0=SST&IND1=RSI&IND2=MACD&LCOLORS=5F696E&TYPE=MOUNTAIN&LNOTATIONS=$_id_notation&TIME_SPAN=10D'>"
             echo "<div id='headlineLinkId$_symbolParam' style='margin-top:26px'>"
             
@@ -348,18 +340,6 @@ CreateCmdHyperlink() {
     else # GitHub
         echo "$_outputText"
     fi
-
-    # if [ "$(uname -o)" = 'GNU/Linux' ]; then # GNU/Linux or Msys
-    #     echo "$_outputText"
-    # else
-    #     _driveLetter=$(pwd | cut -f 2 -d '/')
-    #     _suffix=$(pwd)
-    #     # shellcheck disable=SC3057
-    #     _suffixPath=${_suffix:2:200}
-    #     _directory=$_driveLetter":"$_suffixPath
-    #     # shellcheck disable=SC3037
-    #     echo -e "\e]8;;file:///$_directory/$_outDirParam/$_symbolParam.html\a$_outputText\e]8;;\a"
-    # fi
 }
 
 # Out function:
@@ -460,22 +440,16 @@ GetCreationDate() {
 
     dateParameter="%e-%b-%Y %R"
     creationDate=$(date +"$dateParameter") # 29-Apr-2021 08:52
-    #echo "--------------$UNAME_O_GNU_LINUX: $UNAME_O_GNU_LINUX"
-    #echo "--------------UNAME_N: $UNAME_N"
-    #echo "--------------run on: $UNAME_O"
     if [ "$UNAME_O" = "$UNAME_O_GNU_LINUX" ]; then # GNU/Linux (GitHub), GNU/Linux (bash Mint) or Msys (bash Win)
         #echo "--------------run on: $UNAME_O"
         #creationDate=$(date +"$dateParameter" -d "+2hours") # Sommerzeit / Summertime
         creationDate=$(date +"$dateParameter" -d "+1hours") # Winterzeit / Wintertime
     fi
-#echo "-----------1---creationDate: $creationDate"
 
     if [[ "$UNAME_N" = *"$UNAME_N_BASH_LOCAL_ALL_OS"* ]]; then # runnervmwffz4 (GitHub), markus-ideacentre-700-25ISH (bash Mint) or Laptop-Markus (bash Win) 
-        #echo "--------------run on: Mein"
         #creationDate=$(date +"$dateParameter" -d "+1hours") # Sommerzeit / Summertime
         creationDate=$(date +"$dateParameter" -d "+0hours") # Winterzeit / Wintertime
     fi
-    #echo "--------2------creationDate: $creationDate"
 }
 
 # SymbolsParamShortened function:

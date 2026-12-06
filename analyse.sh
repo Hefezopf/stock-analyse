@@ -81,7 +81,6 @@ HTML_RESULT_FILE_HEADER="<!DOCTYPE html><html lang='en'>
 <script src='_result.js'></script>
 <title>Result SA</title>
 
-
 <style type='text/css'>
 /* Colors */
 .green{color:green;} .red{color:red;} .black{color:black;}
@@ -183,7 +182,6 @@ HTML_RESULT_FILE_HEADER="<!DOCTYPE html><html lang='en'>
 }
 </style>
 
-
 </head>
 <body>
 
@@ -269,7 +267,7 @@ do
     fi
 
     symbol="${symbol^^}" # all uppercase
-SYMBOL_TO_REPLACE="$symbol" 
+    SYMBOL_TO_REPLACE="$symbol" 
 
     if [ ! -f "status/$symbol/$symbol""_alarm.txt" ]; then # For brand new symbols only
         mkdir -p status/"$symbol"
@@ -551,14 +549,12 @@ SYMBOL_TO_REPLACE="$symbol"
         cat template/indexPart1.html
         TITLE_TO_REPLACE="$markerOwnStock$symbol"
 
-symbolNameEncoded="${symbolName//&/+}"
-SYMBOL_NAME_TO_REPLACE="$symbolNameEncoded"
-
+        symbolNameEncoded="${symbolName//&/+}"
+        SYMBOL_NAME_TO_REPLACE="$symbolNameEncoded"
 
         FONT_SIZE_DETAIL="45px"
         # Color result link in Chart
         styleComdirectLink="'font-size:$FONT_SIZE_DETAIL;color:black'"
-#        styleComdirectLink="style='font-size:$FONT_SIZE_DETAIL;color:black'"
 
         # Green
         if 
@@ -569,7 +565,6 @@ SYMBOL_NAME_TO_REPLACE="$symbolNameEncoded"
            [ "${#resultStrategieUnderratedXLowStochastic}" -gt 1 ] || [ "${#resultStrategieUnderratedXLowRSI}" -gt 1 ] ||
            [ "${#resultStrategieUnderratedLowStochasticLowRSILowMACD}" -gt 1 ]; then
             styleComdirectLink="'font-size:$FONT_SIZE_DETAIL;color:green'"
-#            styleComdirectLink="style='font-size:$FONT_SIZE_DETAIL;color:green'"
         fi
 
         # Red link only for stocks that are marked as own stocks
@@ -582,10 +577,9 @@ SYMBOL_NAME_TO_REPLACE="$symbolNameEncoded"
             [ "${#resultStrategieOverratedXHighStochastic}" -gt 1 ] || [ "${#resultStrategieOverratedXHighRSI}" -gt 1 ] ||
             [ "${#resultStrategieOverratedHighStochasticHighRSIHighMACD}" -gt 1 ]; } then
             styleComdirectLink="'font-size:$FONT_SIZE_DETAIL;color:red'"
-#            styleComdirectLink="style='font-size:$FONT_SIZE_DETAIL;color:red'"
         fi
 
-STYLE_COMDIRECT_LINK_TO_REPLACE="$styleComdirectLink"
+        STYLE_COMDIRECT_LINK_TO_REPLACE="$styleComdirectLink"
 
         # Hover Chart (on detail page; top URLs)
         #echo "<img id='imgToReplace' alt='' loading='lazy' src='https://charts.comdirect.de/charts/rebrush/design_big.chart?AVG1=95&AVG2=38&AVG3=18&AVGTYPE=simple&IND0=SST&IND1=RSI&IND2=MACD&LCOLORS=5F696E&TYPE=MOUNTAIN&LNOTATIONS=$ID_NOTATION&TIME_SPAN=10D' style='display:none;position:fixed;border:1px solid;'>"
@@ -676,26 +670,9 @@ STYLE_COMDIRECT_LINK_TO_REPLACE="$styleComdirectLink"
         echo "$MACD_LIST"
         cat template/indexPart16.html
 
-        # Maybe delete lines? redundant to those in 460...
-    #    COMDIRECT_URL_10D="$COMDIRECT_URL_STOCKS_PREFIX_10D"
-     #   COMDIRECT_URL_6M="$COMDIRECT_URL_STOCKS_PREFIX_6M"
-     #   COMDIRECT_URL_5Y="$COMDIRECT_URL_STOCKS_PREFIX_5Y"
-     #   if [ "$asset_type" = 'INDEX' ]; then
-     #       COMDIRECT_URL_10D="$COMDIRECT_URL_INDEX_PREFIX_10D"
-      #      COMDIRECT_URL_6M="$COMDIRECT_URL_INDEX_PREFIX_6M"
-      #      COMDIRECT_URL_5Y="$COMDIRECT_URL_INDEX_PREFIX_5Y"
-      #  fi
-        # Maybe delete lines? redundant to those in 460...
-
-#############
         symbolNameEncoded="${symbolName//&/&amp;}"
-#SYMBOL_NAME_TO_REPLACE="$symbolNameEncoded"        
-     #   echo "<a id='headlineLink$symbol' style=$styleComdirectLink onmouseover=\"javascript:showChart('10D')\" onmouseout='javascript:hideChart()' href=\"$COMDIRECT_URL_10D""$ID_NOTATION"\" " target=\"_blank\">$markerOwnStock$symbol $symbolNameEncoded</a>"
-      #  echo "<a style=$styleComdirectLink onmouseover=\"javascript:showChart('6M')\" onmouseout='javascript:hideChart()' href=\"$COMDIRECT_URL_6M""$ID_NOTATION"\" " target=\"_blank\">&nbsp;6M&nbsp;</a>"
-      #  echo "<a style=$styleComdirectLink onmouseover=\"javascript:showChart('5Y')\" onmouseout='javascript:hideChart()' href=\"$COMDIRECT_URL_5Y""$ID_NOTATION"\" " target=\"_blank\">&nbsp;5Y&nbsp;</a>"
         echo "&nbsp;<span style='font-size:$FONT_SIZE_DETAIL; color:rgb(0, 0, 0)'><b>$lastThousand€</b></span>"
         echo "&nbsp;<span style='font-size:$FONT_SIZE_DETAIL; color:$_linkColor'><b>$percentLastDay%</b></span><br>" 
-#############
 
         if [ "$asset_type" = 'STOCK' ] || [ "$asset_type" = 'INDEX' ]; then
             # KGVe
@@ -733,7 +710,6 @@ STYLE_COMDIRECT_LINK_TO_REPLACE="$styleComdirectLink"
                 if [ "$marketCapScaled" -gt 100 ]; then
                     marketCapScaled=100
                 fi
-#                echo "<style>#progressMarketCap:after { content: ''; display: block; background: rgba(244,164,80,255); width: "$marketCapScaled"%; height:100%; border-radius: 9px; margin-top:-23px;}</style>"
                 echo "<div id='progressMarketCap' style='background: rgba(240,236,236,255); border-radius: 13px; height: 24px; width: 98%; padding: 3px; text-align: left'>&nbsp;Market Cap&nbsp;$marketCapFromFile Mrd.€</div><br>"
             fi
         fi
@@ -803,22 +779,11 @@ STYLE_COMDIRECT_LINK_TO_REPLACE="$styleComdirectLink"
     # Trick to succeed html validation
     sed -i "s/PROGRESS_WIDTH_PERCENT/$marketCapScaled/" "$indexSymbolFile"
 
-
-
-#echo "---TITLE_TO_REPLACE=$TITLE_TO_REPLACE"
-#echo "---ID_NOTATION_TO_REPLACE=$ID_NOTATION"
-#echo "---SYMBOL_NAME_TO_REPLACE=$SYMBOL_NAME_TO_REPLACE"
-#echo "---STYLE_COMDIRECT_LINK_TO_REPLACE=$STYLE_COMDIRECT_LINK_TO_REPLACE"
-#echo "---SYMBOL_TO_REPLACE=$SYMBOL_TO_REPLACE"
-
-sed -i "s/TITLE_TO_REPLACE/$TITLE_TO_REPLACE/;
-s/ID_NOTATION_TO_REPLACE/$ID_NOTATION/;
-s/SYMBOL_NAME_TO_REPLACE/$SYMBOL_NAME_TO_REPLACE/;
-s/SYMBOL_TO_REPLACE/$SYMBOL_TO_REPLACE/;
-s/STYLE_COMDIRECT_LINK_TO_REPLACE/$STYLE_COMDIRECT_LINK_TO_REPLACE/" "$indexSymbolFile"
-
-
-
+    sed -i "s/TITLE_TO_REPLACE/$TITLE_TO_REPLACE/;
+    s/ID_NOTATION_TO_REPLACE/$ID_NOTATION/;
+    s/SYMBOL_NAME_TO_REPLACE/$SYMBOL_NAME_TO_REPLACE/;
+    s/SYMBOL_TO_REPLACE/$SYMBOL_TO_REPLACE/;
+    s/STYLE_COMDIRECT_LINK_TO_REPLACE/$STYLE_COMDIRECT_LINK_TO_REPLACE/" "$indexSymbolFile"
 
     # Minify <Symbol>.html file
     sed -i "s/^[ \t]*//g" "$indexSymbolFile" # Remove Tabs from beginning of line
@@ -903,18 +868,6 @@ s/STYLE_COMDIRECT_LINK_TO_REPLACE/$STYLE_COMDIRECT_LINK_TO_REPLACE/" "$indexSymb
     HISTORY_FILE=history/"$symbol".txt
     rm -rf "$HISTORY_FILE"
     PRE_FIX="100,100,100,100,100,100,100,100,100,100,100,100,100,"
-
-    # commaPriceList=$(echo "$commaPriceList" | sed -e :a -e 'N;s/\n//g;ta')
-    # echo -e "# Quote oldest,..,newest\n$PRE_FIX$commaPriceList" >> "$HISTORY_FILE"
-    
-    # stochasticQuoteList="${stochasticQuoteList// /}"
-    # echo -e "# Stoch oldest,..,newest\n$PRE_FIX$stochasticQuoteList" >> "$HISTORY_FILE"
-
-    # RSIQuoteList="${RSIQuoteList// /}"
-    # echo -e "# RSI oldest,..,newest\n$PRE_FIX$RSIQuoteList" >> "$HISTORY_FILE"
-
-    # MACD_LIST="${MACD_LIST// /}"
-    # echo -e "# MACD oldest,..,newest\n$PRE_FIX$MACD_LIST" >> "$HISTORY_FILE"
 
     {
         commaPriceList=$(echo "$commaPriceList" | sed -e :a -e 'N;s/\n//g;ta')
@@ -1006,9 +959,6 @@ sed -i "s/^[ \t]*//g" "$OUT_RESULT_FILE" # Remove Tabs from beginning of line
 if [ "$UNAME_N" != "$UNAME_N_BASH_MINT_MARKUS_IDEACENTRE_700_25ISH" ]; then
     sed -i ":a;N;$!ba;s/\n//g" "$indexSymbolFile" # Remove \n. Attention: will remove \n in Javascript! PC Links (linkPC) doesn't work, when build with Linux!
 fi
-#sed -i ":a;N;$!ba;s/\n//g" "$OUT_RESULT_FILE" # Remove \n. Attention: will remove \n in Javascript!
-
-#cp "$TICKER_NAME_ID_FILE_MEM" "config" #mem
 
 # Delete decrypted, readable portfolio file
 rm -rf "$OWN_SYMBOLS_FILE"

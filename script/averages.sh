@@ -14,10 +14,8 @@ MACD_12_26() {
     export lastMACDValue
 
     # Remove leading commas  
-    averagePriceMACD12List=${_averagePriceList12Param:24:10000}
-#echo "#12##${averagePriceMACD12List}"    
+    averagePriceMACD12List=${_averagePriceList12Param:24:10000}  
     averagePriceMACD26List=${_averagePriceList26Param:52:10000}
-#echo "#26##${averagePriceMACD26List}"
     jj_index=0
     averagePriceMACD26List="${averagePriceMACD26List//,/ }"
     for value26 in $averagePriceMACD26List
@@ -25,19 +23,14 @@ MACD_12_26() {
         index=$((14 + jj_index))
         averagePriceMACD12List="${averagePriceMACD12List//,/}"
 
-value12=$(echo "${averagePriceMACD12List}" | cut -d ' ' -f "$((index + 1))")
-#echo "=${value12}"  
+        value12=$(echo "${averagePriceMACD12List}" | cut -d ' ' -f "$((index + 1))")
 
         jj_index=$((jj_index + 1))
 
-        #difference=$(echo "$value12 $value26" | awk '{print ($1 - $2)}')
         difference=$(echo "scale=2;$value12-$value26" | bc)
         difference=$(printf "%.2f" "$difference")
 
         # Ignore first incorrect number?!
-
-#echo "====$jj_index - $difference"  
-
         if [ "$jj_index" -eq 2 ]; then
             MACD_LIST="$MACD_LIST $difference, $difference,"
         fi
@@ -47,8 +40,7 @@ value12=$(echo "${averagePriceMACD12List}" | cut -d ' ' -f "$((index + 1))")
     done
     difference=$(printf "%.2f" "$difference")
     lastMACDValue=$difference
-    MACD_LIST=" , , , , , , , , , , , ,$MACD_LIST"
-#echo "MACD_LIST${MACD_LIST}"      
+    MACD_LIST=" , , , , , , , , , , , ,$MACD_LIST"     
 }
 
 
@@ -196,7 +188,6 @@ StochasticOfDays() {
         else
             lastStochasticQuote=100
         fi
-        #lastStochasticQuoteRounded=$(echo "$lastStochasticQuote" | cut -f 1 -d '.')
         lastStochasticQuoteRounded=${lastStochasticQuote%.*}
         stochasticQuoteList="$stochasticQuoteList $lastStochasticQuoteRounded,"
         i=$((i + 1))
