@@ -1,10 +1,12 @@
 #!/bin/bash
 
-# This script checks to adds a symbol SA:
+# This script checks, if a symbol is already in SA
+# Outputs list of ticker symbols in console
 # Call: ./script/add-to-sa-check.sh SYMBOLS
 # 1. Parameter: SYMBOLS - Stock symbols like: 'BEI DBK'
 # Call example: ./script/add-to-sa-check.sh 'BEI DBK'
 # Or alias atsac
+# alias atsac='$SA_PATH/script/add-to-sa-check.sh $1'
 
 # Import
 # shellcheck disable=SC1091
@@ -28,9 +30,9 @@ do
     if { [ "$found" ]; } then
         echo "Warning: Symbol $symbol already there!"
     else
-        echo "Not there:$symbol"
+        echo "Not in SA:$symbol"
         symbolsNotThere="$symbolsNotThere $symbol"
     fi
 done
 echo "---------------"
-echo "Summary symbolsNotThere:$symbolsNotThere"
+echo "Summary of symbols to add:$symbolsNotThere"

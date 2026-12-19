@@ -1,19 +1,21 @@
 #!/bin/bash
 
-# Get Symbol base from Comdirect Informer and check for prefix like 'GB' or 'JP'
+# Curl ISIN of stocks from Comdirect Informer and exclude prefixes like 'GB' or 'JP' (high spread).
+# Outputs list of ticker symbols in console
 # Call: . curl_getSymbolForISIN.sh ISINS
 # Example: . script/curl/curl_getSymbolForISIN.sh 'DE0007164600 IE00A10RZP78 NL0010273215 GB00B10RZP78'
 #
 # Reihenfolge neue Werte aufnehmen:
 # ---------------------------------
+# Call example: ./script/add-to-sa.sh 'BEI'
+# Or alias atsa
+#
 # . analyse.sh 'BEI' 2 9 25 cc
 # edit ticker_name_id.txt
 # . script/curl/curl_getSymbolForISIN.sh 'DE0007164600 IE00A10RZP78 NL0010273215 GB00B10RZP78'
 # mc 'BEI'
 # add BEI to config stock_symbols.txt
-#
-# Call example: ./script/add-to-sa.sh 'BEI'
-# Or alias atsa
+
 
 # Debug mode
 #set -x
@@ -67,7 +69,7 @@ do
     fi
 done
 echo "---------------"
-echo "Summary allSymbols:$allSymbols"
+echo "Summary of symbols to add:$allSymbols"
 
 # Time measurement
 END_TIME_MEASUREMENT=$(date +%s);
