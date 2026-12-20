@@ -178,7 +178,7 @@ AverageOfDays() {
 # RSIOfDays function:
 # Input: ${x}
 # Output: RSIQuoteList is comma separted list, beforeLastRSIQuoteRounded, RSIQuoteList
-RSIOfDays() {
+RSIOfDays_OLD() {
     _amountOfDaysParam=$1
     _dataFileParam=$2
     export RSIQuoteList
@@ -232,6 +232,42 @@ RSIOfDays() {
         fi
         i=$((i + 1))
     done
+}
+
+RSIOfDays() {
+    _amountOfDaysParam=$1
+    _dataFileParam=$2
+    export RSIQuoteList
+    export beforeLastRSIQuoteRounded
+
+    IFS='|' read -r _rsiList lowestRSI lastRSIQuoteRounded beforeLastRSIQuoteRounded <<< "$(
+        LC_ALL=C awk -v n="$_amountOfDaysParam" -v prev="$lastRSIQuoteRounded" '
+        function r(x) { return sprintf("%.6g", x) + 0 }   # wie print im Original (OFMT)
+        NR <= 101 { p[NR] = $1 }
+        END {
+            # Tagesdifferenz: neuer Kurs minus älterer Kurs (Zeile 1 = neuester)
+            for (k = 1; k <= 100; k++) {
+                d = r(p[k] - p[k + 1])
+                if (d < 0) { l[k] = -d; w[k] = 0 }
+                else       { w[k] = d;  l[k] = 0 }
+            }
+
+            lowest = 100; last = prev; before = prev
+            for (i = n; i <= 100; i++) {
+                sw = 0; sl = 0
+                for (k = 101 - i; k <= 100 - i + n; k++) { sw += w[k]; sl += l[k] }
+                aw = r(sw / n); al = r(sl / n)
+                if (al == 0) q = 100
+                else         q = int(r(100 - 100 / (1 + aw / al)))
+                before = last; last = q
+                if (q < lowest) lowest = q
+                list = list " " q ","
+            }
+            printf "%s|%d|%s|%s\n", list, lowest, last, before
+        }' "$_dataFileParam"
+    )"
+
+    RSIQuoteList="$RSIQuoteList$_rsiList"
 }
 
 # StochasticOfDays function:
