@@ -197,7 +197,7 @@ UsageCheckParameter() {
 # LessThenWithFactor function:
 # Input: ${x}
 # Output: 1 if less
-LessThenWithFactor() {
+LessThenWithFactor_OLD() {
     _lesserValue=$(echo "$1 $2" | awk '{print $1 * $2}')
     if awk 'BEGIN {exit !('"$_lesserValue"' < '"$3"')}'; then
         return 1
@@ -206,18 +206,28 @@ LessThenWithFactor() {
     fi
 }
 
+LessThenWithFactor() {
+    awk -v a="$1" -v b="$2" -v c="$3" \
+        'BEGIN { v = sprintf("%.6g", a * b) + 0; exit (v < c) }'
+}
+
 # GreaterThenWithFactor function:
 # Input: ${x}
 # Output: 1 if 'factor'*'firstCompareValue'>'secondCompareValue' else=0
 # Example 1.1*100>109 -> return 1
 # Example 1.1*100>110 -> return 0
-GreaterThenWithFactor() {
+GreaterThenWithFactor_OLD() {
     _greaterValue=$(echo "$1 $2" | awk '{print $1 * $2}')
     if awk 'BEGIN {exit !('"$_greaterValue"' > '"$3"')}'; then
         return 1
     else
         return 0
     fi
+}
+
+GreaterThenWithFactor() {
+    awk -v a="$1" -v b="$2" -v c="$3" \
+        'BEGIN { v = sprintf("%.6g", a * b) + 0; exit (v > c) }'
 }
 
 # ProgressBar function:
