@@ -7,7 +7,7 @@ export LC_NUMERIC=C.UTF-8
 # MACD_12_26 function:
 # Input: ${x}
 # Output: MACD_LIST is comma separted list, lastMACDValue
-MACD_12_26() {
+MACD_12_26_OLD() {
     _averagePriceList12Param=$1
     _averagePriceList26Param=$2
     export MACD_LIST
@@ -40,10 +40,10 @@ MACD_12_26() {
     done
     difference=$(printf "%.2f" "$difference")
     lastMACDValue=$difference
-    MACD_LIST=" , , , , , , , , , , , ,$MACD_LIST"     
+    MACD_LIST=" , , , , , , , , , , , ,$MACD_LIST"      
 }
 
-MACD_12_26_NEW() {
+MACD_12_26() {
     _averagePriceList12Param=$1
     _averagePriceList26Param=$2
     export MACD_LIST
@@ -67,6 +67,11 @@ MACD_12_26_NEW() {
     # letzten Wert aus der Liste holen, ohne weiteren Prozess
     _last=${_macdNew%,}
     lastMACDValue=${_last##* }
+
+    # '..., 9, 14, 0, 9,'    
+    lastMACDValue="${_macdNew%?}" # -> '..., 9, 14, 0, 9'  
+    lastMACDValue="${lastMACDValue##*,}" # -> ' 9'
+    lastMACDValue="${lastMACDValue:1}" # -> '9'       
 }
 
 # EMAverageOfDays function:
@@ -328,8 +333,7 @@ StochasticOfDays() {
         }' "$_dataFileParam")
 
     # '..., 9, 14, 0, 9,'
-    lastStochasticQuoteRounded="${stochasticQuoteList%?}" # -> '..., 9, 14, 0, 9'
-    #echo "--1---$lastStochasticQuoteRounded"     
+    lastStochasticQuoteRounded="${stochasticQuoteList%?}" # -> '..., 9, 14, 0, 9'   
     lastStochasticQuoteRounded="${lastStochasticQuoteRounded##*,}" # -> ' 9'
     lastStochasticQuoteRounded="${lastStochasticQuoteRounded:1}" # -> '9'
 }

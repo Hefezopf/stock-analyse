@@ -364,6 +364,8 @@ do
         # MACD
         lastMACDValue=0
         MACD_LIST=""
+#echo "------averagePriceList12: $averagePriceList12"           
+#echo "------averagePriceList26: $averagePriceList26"           
         MACD_12_26 "$averagePriceList12" "$averagePriceList26"
 #echo "------MACD_LIST: $MACD_LIST"         
     fi
