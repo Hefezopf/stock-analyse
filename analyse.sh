@@ -332,6 +332,9 @@ do
     fi
 
     awk '{print $2}' "$DATA_DATE_FILE" > "$DATA_FILE"
+
+#echo "DATA_FILE: $DATA_FILE"
+
     lastRaw=$(head -n1 "$DATA_FILE") 
     last=$(printf "%.2f" "$lastRaw")
     # Check for unknown symbols or not fetched symbols in cmd or on marketstack.com
@@ -352,14 +355,17 @@ do
         QUOTES_AS_ARRAY=("$(cat "$DATA_FILE")")
         EMAverageOfDays 12 "$DATA_FILE" "${QUOTES_AS_ARRAY[@]}"
         averagePriceList12=$averagePriceList
+#echo "------averagePriceList12: $averagePriceList12"        
         # EMAverage 26
         averagePriceList=""
         EMAverageOfDays 26 "$DATA_FILE" "${QUOTES_AS_ARRAY[@]}"
         averagePriceList26=$averagePriceList
+#echo "------averagePriceList26: $averagePriceList26"         
         # MACD
         lastMACDValue=0
         MACD_LIST=""
         MACD_12_26 "$averagePriceList12" "$averagePriceList26"
+#echo "------MACD_LIST: $MACD_LIST"         
     fi
 
     average18Raw=$(head -n18 "$DATA_FILE" | awk '{sum += $1;} END {print sum/18;}')
@@ -396,6 +402,7 @@ do
     if [ "$CalculateRSI" = true ]; then
         RSIOfDays 14 "$DATA_FILE"
     fi
+#echo "------RSIOfDays: $RSIQuoteList"
 
     ProgressBar 4 8
 
@@ -406,12 +413,15 @@ do
         StochasticOfDays 14 "$DATA_FILE"
     fi
 
+#echo "------StochasticOfDays: $stochasticQuoteList"
+
     ProgressBar 5 8
 
     # Average 18
     averageInDays18=18
     averagePriceList=""
     AverageOfDays $averageInDays18 "$DATA_FILE"
+#echo "------AverageOfDays18: $averagePriceList"    
     averagePriceList18=$averagePriceList
 
     ProgressBar 6 8
@@ -421,6 +431,8 @@ do
     averagePriceList=""
     AverageOfDays $averageInDays38 "$DATA_FILE"
     averagePriceList38=$averagePriceList
+
+#echo "------averagePriceList38: $averagePriceList38"   
 
     ProgressBar 7 8
 
