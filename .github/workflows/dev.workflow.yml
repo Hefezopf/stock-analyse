@@ -75,6 +75,10 @@ jobs:
           date
           echo ""
 
+          # performance-test.sh
+          chmod +x ./performance-test.sh
+          ./performance-test.sh
+
           export GPG_PASSPHRASE=${{secrets.GPG_PASSPHRASE}}
 
           symbolsEnv=${{env.symbolsEnv}}
