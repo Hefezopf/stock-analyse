@@ -25,93 +25,50 @@
 # sed -i 's/\r//g' script/constants.sh
 # sed -i 's/\r//g' simulate/simulate-buyLowMACDNegativ-sellHighStoch.sh
 
-# Call: . test.sh
+# Call: . test.sh (NOT ./test.sh -> old version!)
 # For time messurement use 'gnomon'
 # npm install -g gnomon
 # Call: . test.sh | gnomon --medium=1.0 --high=4.0 --ignore-blank --real-time=100
 
+html-validate-file() {
+    _filenameParam=$1
+    if html-validate --config .htmlvalidate.json "$_filenameParam"
+    then
+        echo html-validate "$_filenameParam"
+    else
+        echo ERROR: echo html-validate ... 1>&2
+        read -n1 -r -p "Hit ANY KEY!"
+        #exit 1
+    fi    
+}
+
+shellcheck-files() {
+    _filenameParam=$1
+    echo shellcheck "$_filenameParam"
+    for filename in $_filenameParam; do
+        # shellcheck disable=SC2002
+        cat "$filename" | tr -d '\r' > "$filename""1"
+        rm "$filename"
+        mv "$filename""1" "$filename"
+    done
+    for filename in $_filenameParam; do
+        shellcheck --shell=bash "$filename"
+    done
+}
+
 START_TIME_MEASUREMENT=$(date +%s);
 
- echo html-validate ...
-if html-validate --config .htmlvalidate.json out/_result.html
-then
-    echo html-validate out/_result.html
-else
-    echo ERROR: echo html-validate ... 1>&2
-    read -n1 -r -p "Hit ANY KEY!"
-    #exit 1
-fi
-
-if html-validate --config .htmlvalidate.json out/BEI.html
-then
-    echo html-validate out/BEI.html
-else
-    echo ERROR: echo html-validate ... 1>&2
-    read -n 1 -r -p "Hit ANY KEY!"
-    #exit 2
-fi
-
-if html-validate --config .htmlvalidate.json simulate/out/_simulate.html
-then
-    echo html-validate simulate/out/_simulate.html
-else
-    echo ERROR: echo html-validate ... 1>&2
-    read -n 1 -r -p "Hit ANY KEY!"
-    #exit 3
-fi
-
-if html-validate --config .htmlvalidate.json simulate/out/BEI.html
-then
-    echo html-validate simulate/out/BEI.html
-else
-    echo ERROR: echo html-validate ... 1>&2
-    read -n 1 -r -p "Hit ANY KEY!"
-    #exit 4
-fi
+echo html-validate ...
+html-validate-file "out/_result.html"
+html-validate-file "out/BEI.html"
+html-validate-file "simulate/out/_simulate.html"
+html-validate-file "simulate/out/BEI.html"
 
 echo shellcheck ...
-
-for filename in *.sh; do
-   # shellcheck disable=SC2002
-   cat "$filename" | tr -d '\r' > "$filename""1"
-   rm "$filename"
-   mv "$filename""1" "$filename"
-done
-for filename in *.sh; do
-    shellcheck --shell=bash "$filename"
-done
-
-for filename in script/*.sh; do
-   # shellcheck disable=SC2002
-   cat "$filename" | tr -d '\r' > "$filename""1"
-   rm "$filename"
-   mv "$filename""1" "$filename"
-   chmod +x "$filename"
-done
-for filename in script/*.sh; do
-    shellcheck --shell=bash "$filename"
-done
-
-for filename in script/curl/*.sh; do
-   # shellcheck disable=SC2002
-   cat "$filename" | tr -d '\r' > "$filename""1"
-   rm "$filename"
-   mv "$filename""1" "$filename"
-done
-for filename in script/curl/*.sh; do
-    shellcheck --shell=bash "$filename"
-done
-
-for filename in simulate/*.sh; do
-   # shellcheck disable=SC2002
-   cat "$filename" | tr -d '\r' > "$filename""1"
-   rm "$filename"
-   mv "$filename""1" "$filename"
-   chmod +x "$filename"
-done
-for filename in simulate/*.sh; do
-    shellcheck --shell=bash "$filename"
-done
+shellcheck-files "*.sh"
+shellcheck-files "script/*.sh"
+shellcheck-files "script/curl/*.sh"
+shellcheck-files "simulate/*.sh"
 
 rm -rf test/_result.html
 
