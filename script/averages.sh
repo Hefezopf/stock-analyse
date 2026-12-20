@@ -193,3 +193,29 @@ StochasticOfDays() {
         i=$((i + 1))
     done
 }
+
+StochasticOfDays_NEW() {
+    _amountOfDaysParam=$1
+    _dataFileParam=$2
+    export stochasticQuoteList
+
+    minusCommas=$((_amountOfDaysParam - 13)) # display from 14 on till 100
+    stochasticQuoteList=$(seq -s " ," "${minusCommas}" | tr -d '[:digit:]')
+
+    stochasticQuoteList+=$(LC_ALL=C awk -v n="$_amountOfDaysParam" '
+        NR <= 100 { a[NR] = $1 }
+        END {
+            for (i = 0; i <= 100 - n; i++) {
+                start = 101 - i - n          # erste Zeile des Fensters = "last"
+                end   = 100 - i
+                c = a[start]; lo = hi = c
+                for (j = start + 1; j <= end; j++) {
+                    if (a[j] < lo) lo = a[j]
+                    if (a[j] > hi) hi = a[j]
+                }
+                # ((C - Ln) / (Hn - Ln)) * 100, auf ganze Zahl abgeschnitten
+                q = (hi > lo) ? int((c - lo) / (hi - lo) * 100 + 1e-9) : 100
+                printf " %d,", q
+            }
+        }' "$_dataFileParam")
+}
