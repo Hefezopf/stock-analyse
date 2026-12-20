@@ -43,6 +43,31 @@ MACD_12_26() {
     MACD_LIST=" , , , , , , , , , , , ,$MACD_LIST"     
 }
 
+MACD_12_26_NEW() {
+    _averagePriceList12Param=$1
+    _averagePriceList26Param=$2
+    export MACD_LIST
+    export lastMACDValue
+
+    _macdNew=$(LC_ALL=C awk -v l12="$_averagePriceList12Param" -v l26="$_averagePriceList26Param" '
+        BEGIN {
+            # Kommas und Platzhalter entfernen, Werte in Arrays zerlegen
+            gsub(/[ ,]+/, " ", l12); sub(/^ /, "", l12); split(l12, a12, " ")
+            gsub(/[ ,]+/, " ", l26); sub(/^ /, "", l26); n26 = split(l26, a26, " ")
+
+            for (j = 1; j <= n26; j++) {
+                d = sprintf("%.2f", a12[14 + j] - a26[j])
+                if (j == 2)      printf " %s, %s,", d, d   # wie im Original verdoppelt
+                else if (j > 2)  printf " %s,", d          # j == 1 wird verworfen
+            }
+        }')
+
+    MACD_LIST=" , , , , , , , , , , , ,${MACD_LIST}${_macdNew}"
+
+    # letzten Wert aus der Liste holen, ohne weiteren Prozess
+    _last=${_macdNew%,}
+    lastMACDValue=${_last##* }
+}
 
 # EMAverageOfDays function:
 # Input: ${x}
@@ -114,7 +139,7 @@ EMAverageOfDays() {
 # AverageOfDays function:
 # Input: ${x}
 # Output: averagePriceList is comma separted list
-AverageOfDays() {
+AverageOfDays_OLD() {
     _amountOfDaysParam=$1
     _dataFileParam=$2
     export averagePriceList
@@ -129,6 +154,25 @@ AverageOfDays() {
         averagePriceList="$averagePriceList $averagePrice,"
         i=$((i + 1))
     done
+}
+
+AverageOfDays() {
+    _amountOfDaysParam=$1
+    _dataFileParam=$2
+    export averagePriceList
+
+    minusCommas=$((_amountOfDaysParam - 13)) # display from 14 on till 100
+
+    averagePriceList=$(LC_ALL=C awk -v n="$_amountOfDaysParam" -v m="$minusCommas" '
+        NR <= 100 { a[NR] = $1 }
+        END {
+            for (i = 1; i < m; i++) printf " ,"        # Platzhalter wie seq | tr
+            for (i = 0; i <= 100 - n; i++) {
+                sum = 0
+                for (j = 101 - i - n; j <= 100 - i; j++) sum += a[j]
+                printf " %s,", sum / n
+            }
+        }' "$_dataFileParam")
 }
 
 # RSIOfDays function:
