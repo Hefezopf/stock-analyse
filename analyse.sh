@@ -413,7 +413,7 @@ do
         StochasticOfDays 14 "$DATA_FILE"
     fi
 
-#echo "------StochasticOfDays: $stochasticQuoteList"
+#echo "------StochasticOfDays14: $stochasticQuoteList"
 
     ProgressBar 5 8
 

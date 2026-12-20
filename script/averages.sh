@@ -273,7 +273,7 @@ RSIOfDays() {
 # StochasticOfDays function:
 # Input: ${x}
 # Output: stochasticQuoteList is comma separted list, stochasticQuoteList
-StochasticOfDays() {
+StochasticOfDays_OLD() {
     _amountOfDaysParam=$1
     _dataFileParam=$2
     export stochasticQuoteList
@@ -302,7 +302,7 @@ StochasticOfDays() {
     done
 }
 
-StochasticOfDays_NEW() {
+StochasticOfDays() {
     _amountOfDaysParam=$1
     _dataFileParam=$2
     export stochasticQuoteList
@@ -326,4 +326,10 @@ StochasticOfDays_NEW() {
                 printf " %d,", q
             }
         }' "$_dataFileParam")
+
+    # '..., 9, 14, 0, 9,'
+    lastStochasticQuoteRounded="${stochasticQuoteList%?}" # -> '..., 9, 14, 0, 9'
+    #echo "--1---$lastStochasticQuoteRounded"     
+    lastStochasticQuoteRounded="${lastStochasticQuoteRounded##*,}" # -> ' 9'
+    lastStochasticQuoteRounded="${lastStochasticQuoteRounded:1}" # -> '9'
 }
