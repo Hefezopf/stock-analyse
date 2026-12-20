@@ -3,7 +3,9 @@
 # Misst 1000 Aufrufe von bc (und zum Vergleich awk)
 # Call: . performance-test.sh
 percentageParam=5
-runs=10000
+runs=1000
+
+echo "performance-test ..."
 
 # --- bc ---
 START_TIME_MEASUREMENT=$(date +%s);
