@@ -355,12 +355,12 @@ do
         QUOTES_AS_ARRAY=("$(cat "$DATA_FILE")")
         EMAverageOfDays 12 "$DATA_FILE" "${QUOTES_AS_ARRAY[@]}"
         averagePriceList12=$averagePriceList
-#echo "------averagePriceList12: $averagePriceList12"        
+#echo "------EMAverageOfDays 12: $averagePriceList12"        
         # EMAverage 26
         averagePriceList=""
         EMAverageOfDays 26 "$DATA_FILE" "${QUOTES_AS_ARRAY[@]}"
         averagePriceList26=$averagePriceList
-#echo "------averagePriceList26: $averagePriceList26"         
+#echo "------EMAverageOfDays 26: $averagePriceList26"         
         # MACD
         lastMACDValue=0
         MACD_LIST=""
