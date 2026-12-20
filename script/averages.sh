@@ -47,7 +47,7 @@ MACD_12_26() {
 # EMAverageOfDays function:
 # Input: ${x}
 # Output: averagePriceList is comma separted list
-EMAverageOfDays() {
+EMAverageOfDays_OLD() {
     _amountOfDaysParam=${1}
     _dataFileParam=${2}
     _quotesAsArrayParam=("$@") # all params are in this array!!!
@@ -83,7 +83,7 @@ EMAverageOfDays() {
     done
 }
 
-EMAverageOfDays_NEW() {
+EMAverageOfDays() {
     _amountOfDaysParam=${1}
     # $2 (Datendatei) wird nicht benutzt; $3 enthält die Kurse als String
     export averagePriceList
