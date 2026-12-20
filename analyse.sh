@@ -217,10 +217,10 @@ if { [ -z "$GPG_PASSPHRASE" ]; } then
     exit 6
 fi
 
-#percentageLesserFactor=$(echo "scale=2;(100+$percentageParam)/100" | bc)
-percentageLesserFactor=$(awk -v p="$percentageParam" 'BEGIN { printf "%.2f", (100 + p) / 100 }')
-#percentageGreaterFactor=$(echo "scale=2;(100-$percentageParam)/100" | bc)
-percentageGreaterFactor=$(awk -v p="$percentageParam" 'BEGIN { printf "%.2f", (100 - p) / 100 }')
+percentageLesserFactor=$(echo "scale=2;(100+$percentageParam)/100" | bc)
+#percentageLesserFactor=$(awk -v p="$percentageParam" 'BEGIN { printf "%.2f", (100 + p) / 100 }')
+percentageGreaterFactor=$(echo "scale=2;(100-$percentageParam)/100" | bc)
+#percentageGreaterFactor=$(awk -v p="$percentageParam" 'BEGIN { printf "%.2f", (100 - p) / 100 }')
 
 # RSI percentage
 RSIQuoteLower=$RSIQuoteParam
@@ -278,14 +278,8 @@ do
     echo "<div id='symbolLineId$symbol'>" >> "$OUT_RESULT_FILE" # Sorting
 
     lineFromTickerFile=$(grep -m1 -P "^$symbol\t" "$TICKER_NAME_ID_FILE_MEM")
-
-
-IFS=$'\x1f' read -r -a tf <<< "${lineFromTickerFile//$'\t'/$'\x1f'}"
-symbolName=${tf[1]};  ID_NOTATION=${tf[2]};  marketCapFromFile=${tf[3]}
-branche=${tf[4]};     kgve=${tf[5]};         dive=${tf[6]}
-asset_type=${tf[8]};  firmenportrait=${tf[9]}; isin=${tf[10]}
- #   symbolName=$(echo "$lineFromTickerFile" | awk 'BEGIN{FS="\t"} {print $2}')
- #   ID_NOTATION=$(echo "$lineFromTickerFile" | cut -f 3)
+    symbolName=$(echo "$lineFromTickerFile" | awk 'BEGIN{FS="\t"} {print $2}')
+    ID_NOTATION=$(echo "$lineFromTickerFile" | cut -f 3)
 
     # Curl and write Line to TICKER_NAME_ID_FILE. When new symbols: Delay of 14 seconds because of REST API restrictions.
     # Only reduced amount of requests per minute to "openfigi" (About 6 requests per minute).
@@ -312,7 +306,7 @@ asset_type=${tf[8]};  firmenportrait=${tf[9]}; isin=${tf[10]}
         asset_type="?"
     fi
 
-   # isin=$(echo "$lineFromTickerFile" | cut -f 11)
+    isin=$(echo "$lineFromTickerFile" | cut -f 11)
     
     # Get stock data
     echo ""
@@ -323,7 +317,7 @@ asset_type=${tf[8]};  firmenportrait=${tf[9]}; isin=${tf[10]}
     CreateCmdHyperlink "Analyse" "out" "$symbol"
 
     # Check, if 100 last quotes are availible, otherwise fill up to 100 
-    numOfQuotes=$(grep "" -F -c "$DATA_DATE_FILE")  
+    numOfQuotes=$(grep "" -F -c "$DATA_DATE_FILE")
     if [ "$numOfQuotes" -lt 100 ]; then
         echo "<br>" >> "$OUT_RESULT_FILE"
         echo "!!! LESS then 100 quotes for $symbol" | tee -a "$OUT_RESULT_FILE"
@@ -358,8 +352,7 @@ asset_type=${tf[8]};  firmenportrait=${tf[9]}; isin=${tf[10]}
     if [ "$CalculateMACD" = true ]; then
         # EMAverage 12
         averagePriceList=""
-        #QUOTES_AS_ARRAY=("$(cat "$DATA_FILE")")
-QUOTES_AS_ARRAY="$(<"$DATA_FILE")"        
+        QUOTES_AS_ARRAY=("$(cat "$DATA_FILE")")
         EMAverageOfDays 12 "$DATA_FILE" "${QUOTES_AS_ARRAY[@]}"
         averagePriceList12=$averagePriceList
 #echo "------EMAverageOfDays 12: $averagePriceList12"        
@@ -377,25 +370,19 @@ QUOTES_AS_ARRAY="$(<"$DATA_FILE")"
 #echo "------MACD_LIST: $MACD_LIST"         
     fi
 
-
-read -r average18Raw average38Raw average95Raw < <(
-    awk 'NR <= 95 { s95 += $1; if (NR <= 38) s38 += $1; if (NR <= 18) s18 += $1 }
-         END { print s18 / 18, s38 / 38, s95 / 95 }' "$DATA_FILE"
-)
-    #average18Raw=$(head -n18 "$DATA_FILE" | awk '{sum += $1;} END {print sum/18;}')
-#average18Raw=$(awk 'NR > 18 { exit } { sum += $1 } END { print sum / 18 }' "$DATA_FILE")    
-    average18=$(printf "%.2f" "$average18Raw")   
+    average18Raw=$(head -n18 "$DATA_FILE" | awk '{sum += $1;} END {print sum/18;}')
+    average18=$(printf "%.2f" "$average18Raw")
     GreaterThenWithFactor "$percentageGreaterFactor" "$last" "$average18"; lastOverAgv18=$?
     LessThenWithFactor "$percentageLesserFactor" "$last" "$average18"; lastUnderAgv18=$?
 
     ProgressBar 2 8
 
-   # average38Raw=$(head -n38 "$DATA_FILE" | awk '{sum += $1;} END {print sum/38;}')
+    average38Raw=$(head -n38 "$DATA_FILE" | awk '{sum += $1;} END {print sum/38;}')
     average38=$(printf "%.2f" "$average38Raw")
     GreaterThenWithFactor "$percentageGreaterFactor" "$last" "$average38"; lastOverAgv38=$?
     LessThenWithFactor "$percentageLesserFactor" "$last" "$average38"; lastUnderAgv38=$?
 
-   # average95Raw=$(head -n95 "$DATA_FILE" | awk '{sum += $1;} END {print sum/95;}')
+    average95Raw=$(head -n95 "$DATA_FILE" | awk '{sum += $1;} END {print sum/95;}')
     average95=$(printf "%.2f" "$average95Raw")
     GreaterThenWithFactor "$percentageGreaterFactor" "$last" "$average95"; lastOverAgv95=$?
     LessThenWithFactor "$percentageLesserFactor" "$last" "$average95"; lastUnderAgv95=$?
@@ -479,7 +466,7 @@ read -r average18Raw average38Raw average95Raw < <(
     if [ "$fileSize" -gt 200 ]; then
 
         # Market Cap
-    #    marketCapFromFile=$(echo "$lineFromTickerFile" | cut -f 4)
+        marketCapFromFile=$(echo "$lineFromTickerFile" | cut -f 4)
         lowMarketCapLinkBackgroundColor="white"
         if [ "$marketCapFromFile" = '?' ] && [ "$asset_type" = 'STOCK' ]; then
             lowMarketCapLinkBackgroundColor="$MOCCASIN" #"rgba(251, 225, 173)"
@@ -705,15 +692,15 @@ read -r average18Raw average38Raw average95Raw < <(
 
         if [ "$asset_type" = 'STOCK' ] || [ "$asset_type" = 'INDEX' ]; then
             # KGVe
-        #    kgve=$(echo "$lineFromTickerFile" | cut -f 6)          
+            kgve=$(echo "$lineFromTickerFile" | cut -f 6)          
             echo "<span style='font-size:$FONT_SIZE_DETAIL'>KGV&nbsp;$kgve&nbsp;&nbsp;</span>"
             # DIVe
-         #   dive=$(echo "$lineFromTickerFile" | cut -f 7)
+            dive=$(echo "$lineFromTickerFile" | cut -f 7)
             echo "<span style='font-size:$FONT_SIZE_DETAIL'>DIV&nbsp;$dive%&nbsp;</span>&nbsp;"
 
             # Branche und Firmenportrait Tooltip
-        #    branche=$(echo "$lineFromTickerFile" | cut -f 5)
-        #    firmenportrait=$(echo "$lineFromTickerFile" | cut -f 10)
+            branche=$(echo "$lineFromTickerFile" | cut -f 5)
+            firmenportrait=$(echo "$lineFromTickerFile" | cut -f 10)
 
             # Country Flag         
             if [ ! "$isin" ] ; then
@@ -1000,3 +987,4 @@ END_TIME_MEASUREMENT=$(date +%s);
 echo ""
 echo $((END_TIME_MEASUREMENT-START_TIME_MEASUREMENT)) | awk '{print int($1/60)":"int($1%60)}'
 echo "time elapsed."
+
