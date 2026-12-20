@@ -218,7 +218,9 @@ if { [ -z "$GPG_PASSPHRASE" ]; } then
 fi
 
 percentageLesserFactor=$(echo "scale=2;(100+$percentageParam)/100" | bc)
+#percentageLesserFactor=$(awk -v p="$percentageParam" 'BEGIN { printf "%.2f", (100 + p) / 100 }')
 percentageGreaterFactor=$(echo "scale=2;(100-$percentageParam)/100" | bc)
+#percentageGreaterFactor=$(awk -v p="$percentageParam" 'BEGIN { printf "%.2f", (100 - p) / 100 }')
 
 # RSI percentage
 RSIQuoteLower=$RSIQuoteParam

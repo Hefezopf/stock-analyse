@@ -124,12 +124,19 @@ alias bats='/home/markus/test/test_helper/batscore/bin/bats'
 #./bats --version
 bats --version
 
-bats --tap --timing test/analyse.bats
-bats --tap --timing test/averages.bats
-bats --tap --timing test/functions.bats
-bats --tap --timing test/simulate.bats
-bats --tap --timing test/strategies.bats
 #bats --verbose-run --tap --timing test/strategies.bats -x --gather-test-outputs-in ~/tmp
+
+bats --tap --timing -p test/analyse.bats
+bats --tap --timing -p test/averages.bats
+bats --tap --timing -p test/functions.bats
+bats --tap --timing -p test/simulate.bats
+bats --tap --timing -p test/strategies.bats
+
+# bats --tap -p test/analyse.bats
+# bats --tap -p test/averages.bats
+# bats --tap -p test/functions.bats
+# bats --tap -p test/simulate.bats
+# bats --tap -p test/strategies.bats
 
 # Cleanup
 rm -rf 30
