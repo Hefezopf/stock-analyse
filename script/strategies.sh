@@ -4,7 +4,7 @@
 # Strategie: New Low (N)
 # Input: ${x}
 # Output: resultStrategieUnderratedNewLow
-StrategieUnderratedNewLow() { 
+StrategieUnderratedNewLow_OLD() { 
     _count=$1
     _commaPriceList=$2
     _lastQuote=$3
@@ -38,6 +38,39 @@ StrategieUnderratedNewLow() {
             # shellcheck disable=SC2154
             WriteComdirectUrlAndStoreFileList "$_outResultFileParam" "$_symbolParam" "$_symbolNameParam" "$GREEN" "$_markerOwnStockParam" "$reasonPrefix" "$lowMarketCapLinkBackgroundColor" "" "$_idNotationParam"
         fi
+    fi
+}
+
+StrategieUnderratedNewLow() { 
+    _count=$1
+    _commaPriceList=$2
+    _lastQuote=$3
+    _beforeLastQuote=$4
+    _outResultFileParam=$5
+    _symbolParam=$6
+    _symbolNameParam=$7
+    _markerOwnStockParam=$8
+    _idNotationParam="$9"
+    export resultStrategieUnderratedNewLow=""
+
+    # Neues Tief: letzter Kurs < vorletzter Kurs UND < alle Kurse der Felder 85 bis (86-count)
+    if LC_ALL=C awk -v last="$_lastQuote" -v before="$_beforeLastQuote" \
+                    -v n="$_count" -v list="$_commaPriceList" '
+        BEGIN {
+            if (!(last + 0 < before + 0)) exit 1
+            split(list, a, ",")                  # a[i] entspricht cut -f i
+            low = 86 - n
+            if (low > 85) exit 1                 # Schleife wäre im Original nie gelaufen
+            for (i = 85; i >= low; i--)
+                if (!(last + 0 < a[i] + 0)) exit 1
+            exit 0
+        }'; then
+        alarmAbbrevValue="N+"$alarmAbbrevValue
+        reasonPrefix="Buy: New $_count days Low (N)"
+        resultStrategieUnderratedNewLow="$reasonPrefix"
+        echo "$resultStrategieUnderratedNewLow"
+        # shellcheck disable=SC2154
+        WriteComdirectUrlAndStoreFileList "$_outResultFileParam" "$_symbolParam" "$_symbolNameParam" "$GREEN" "$_markerOwnStockParam" "$reasonPrefix" "$lowMarketCapLinkBackgroundColor" "" "$_idNotationParam"
     fi
 }
 
@@ -84,6 +117,7 @@ StrategieOverratedDivergenceRSI() {
     _idNotationParam=${11} # 10th and more need {}
     export resultStrategieOverratedDivergenceRSI=""
 
+#reasonPrefix=""
     isMACDNegativ=${_lastMACDParam:0:1}
     if [ "$_lastRSIParam" -gt "$_highRSIValueParam" ] && [ "$isMACDNegativ" != '-' ]; then
         newHigh=$(echo "$_lastQuoteParam" "$_beforeLastQuoteParam" | awk '{if ($1 > $2) print "true"}')
@@ -117,6 +151,7 @@ StrategieUnderratedDivergenceRSI() {
     _idNotationParam=${12} # 10th and more need {}
     export resultStrategieUnderratedDivergenceRSI=""
 
+#reasonPrefix=""
     isMACDNegativ=${_lastMACDParam:0:1}
     if [ "$isMACDNegativ" = '-' ] && [ "$_conditionNewLowParam" = true ] && [ "$_lastRSIParam" -ge "$_lowestRSIParam" ]; then
         alarmAbbrevValue="D+"$alarmAbbrevValue
@@ -267,7 +302,7 @@ StrategieOverratedXHighRSI() {
 # Strategie: Low RSI X last values under lowRSIValue
 # Input: ${x}
 # Output: resultStrategieUnderratedXLowRSI
-StrategieUnderratedXLowRSI() { 
+StrategieUnderratedXLowRSI_OLD() { 
     _lowRSIValueParam=$1
     _RSIQuoteListParam=$2 
     _outResultFileParam=$3
@@ -310,6 +345,44 @@ StrategieUnderratedXLowRSI() {
         if [ "$value_81" -lt "$_lowRSIValueParam" ]; then
             countLowRSI=$((countLowRSI + 1))
         fi
+        # At least 3 low values out of 7 and one of the last 3 must be under
+        if [ "$countLowRSI" -ge 3 ] && [ "$oneOfTheLastRSILow" = 1 ]; then
+            alarmAbbrevValue=$countLowRSI"R+"$alarmAbbrevValue
+            reasonPrefix="Buy: Low $countLowRSI last RSI (R)"
+            resultStrategieUnderratedXLowRSI="$reasonPrefix: $countLowRSI last quotes under level"
+            echo "$resultStrategieUnderratedXLowRSI"
+            WriteComdirectUrlAndStoreFileList "$_outResultFileParam" "$_symbolParam" "$_symbolNameParam" "$GREEN" "$_markerOwnStockParam" "$reasonPrefix" "$lowMarketCapLinkBackgroundColor" "" "$_idNotationParam"
+        fi
+    fi
+}
+
+StrategieUnderratedXLowRSI() { 
+    _lowRSIValueParam=$1
+    _RSIQuoteListParam=$2 
+    _outResultFileParam=$3
+    _symbolParam=$4
+    _symbolNameParam=$5
+    _markerOwnStockParam=$6
+    _idNotationParam="$7"
+    export resultStrategieUnderratedXLowRSI=""
+
+    if [ "${#_RSIQuoteListParam}" -gt 1 ]; then # Check if value makes sense
+        # Liste einmal zerlegen (Feld 81 = Index 80, ..., Feld 87 = Index 86)
+        IFS=',' read -r -a _rsiFields <<< "$_RSIQuoteListParam"
+
+        countLowRSI=0
+        oneOfTheLastRSILow=0
+        for idx in 80 81 82 83 84 85 86; do
+            v=${_rsiFields[idx]// /}              # führende Leerzeichen entfernen
+            if [ -n "$v" ] && [ "$v" -lt "$_lowRSIValueParam" ]; then
+                countLowRSI=$((countLowRSI + 1))
+                # die letzten beiden Werte (Feld 86 und 87)
+                if [ "$idx" -ge 85 ]; then
+                    oneOfTheLastRSILow=1
+                fi
+            fi
+        done
+
         # At least 3 low values out of 7 and one of the last 3 must be under
         if [ "$countLowRSI" -ge 3 ] && [ "$oneOfTheLastRSILow" = 1 ]; then
             alarmAbbrevValue=$countLowRSI"R+"$alarmAbbrevValue
@@ -614,7 +687,7 @@ StrategieOverratedXHighStochastic() {
 # Strategie: Low Stochastic X last values under lowStochasticValue
 # Input: ${x}
 # Output: resultStrategieUnderratedXLowStochastic
-StrategieUnderratedXLowStochastic() {
+StrategieUnderratedXLowStochastic_OLD() {
     _lowStochasticValueParam=$1
     _stochasticQuoteListParam=$2
     _outResultFileParam=$3
@@ -668,6 +741,45 @@ StrategieUnderratedXLowStochastic() {
         if [ ! "${#value7}" -gt 1 ] && [ "$value7" -lt "$_lowStochasticValueParam" ]; then
             howManyUnderLowStochasticValue=$((howManyUnderLowStochasticValue + 1))
         fi
+
+        # 4 last values under _lowStochasticValueParam and one of the last is under?
+        if [ "$howManyUnderLowStochasticValue" -ge 4 ] && [ "$oneOfTheLastStochasticLow" = 1 ]; then
+            alarmAbbrevValue=$howManyUnderLowStochasticValue"S+"$alarmAbbrevValue
+            reasonPrefix="Buy: Low $howManyUnderLowStochasticValue last Stochastic (S)"
+            resultStrategieUnderratedXLowStochastic="$reasonPrefix: $howManyUnderLowStochasticValue last quotes under level"
+            echo "$resultStrategieUnderratedXLowStochastic"
+            WriteComdirectUrlAndStoreFileList "$_outResultFileParam" "$_symbolParam" "$_symbolNameParam" "$GREEN" "$_markerOwnStockParam" "$reasonPrefix" "$lowMarketCapLinkBackgroundColor" "" "$_idNotationParam"
+        fi
+    fi
+}
+
+StrategieUnderratedXLowStochastic() {
+    _lowStochasticValueParam=$1
+    _stochasticQuoteListParam=$2
+    _outResultFileParam=$3
+    _symbolParam=$4
+    _symbolNameParam=$5
+    _markerOwnStockParam=$6
+    _idNotationParam="$7"
+    export resultStrategieUnderratedXLowStochastic=""
+
+    if [ "${#_stochasticQuoteListParam}" -gt 1 ]; then # Check if value makes sense
+        # Liste einmal zerlegen: " , , 45, 30, 12, 5," -> Array ohne Prozessstart
+        IFS=',' read -r -a _stoFields <<< "$_stochasticQuoteListParam"
+        _stoCount=${#_stoFields[@]}
+
+        howManyUnderLowStochasticValue=0
+        oneOfTheLastStochasticLow=0
+        # Die letzten 7 Werte, neuester zuerst (k=0 ist der neueste)
+        for ((k = 0; k < 7 && k < _stoCount; k++)); do
+            v=${_stoFields[_stoCount - 1 - k]// /}      # Leerzeichen entfernen
+            if [ -n "$v" ] && [ "$v" -lt "$_lowStochasticValueParam" ]; then
+                howManyUnderLowStochasticValue=$((howManyUnderLowStochasticValue + 1))
+                if [ "$k" -lt 2 ]; then                  # einer der letzten beiden
+                    oneOfTheLastStochasticLow=1
+                fi
+            fi
+        done
 
         # 4 last values under _lowStochasticValueParam and one of the last is under?
         if [ "$howManyUnderLowStochasticValue" -ge 4 ] && [ "$oneOfTheLastStochasticLow" = 1 ]; then
