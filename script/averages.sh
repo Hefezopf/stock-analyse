@@ -47,7 +47,7 @@ MACD_12_26() {
 # EMAverageOfDays function:
 # Input: ${x}
 # Output: averagePriceList is comma separted list
-EMAverageOfDays() {
+EMAverageOfDays_OLD() {
     _amountOfDaysParam=${1}
     _dataFileParam=${2}
     _quotesAsArrayParam=("$@") # all params are in this array!!!
@@ -81,6 +81,34 @@ EMAverageOfDays() {
         averagePriceList="$averagePriceList $ema,"
         i=$((i + 1))
     done
+}
+
+EMAverageOfDays() {
+    _amountOfDaysParam=${1}
+    # $2 (Datendatei) wird nicht benutzt; $3 enthält die Kurse als String
+    export averagePriceList
+
+    averagePriceList=$(LC_ALL=C awk -v n="$_amountOfDaysParam" -v q="$3" '
+        function r(x) { return sprintf("%.6g", x) + 0 }   # wie print im Original (OFMT)
+        BEGIN {
+            split(q, a, " ")                  # a[1..100] entspricht Bash-Index 0..99
+            k = 2 / (n + 1)
+
+            for (i = 1; i < n; i++) printf " ,"   # Platzhalter wie seq | tr
+
+            # Startwert: einfacher Durchschnitt der ältesten n Kurse
+            sum = 0
+            for (ind = 99; ind >= 100 - n; ind--) sum = r(sum + a[ind + 1])
+            ema = r(sum / n)
+            printf " %s,", ema
+
+            # EMA-Rekursion Richtung neuere Kurse
+            for (i = 1; i <= 100 - n; i++) {
+                ind = 100 - i - n
+                ema = r(a[ind + 1] * k + ema * (1 - k))
+                printf " %s,", ema
+            }
+        }')
 }
 
 # AverageOfDays function:
@@ -165,7 +193,7 @@ RSIOfDays() {
 # StochasticOfDays function:
 # Input: ${x}
 # Output: stochasticQuoteList is comma separted list, stochasticQuoteList
-StochasticOfDays() {
+StochasticOfDays_OLD() {
     _amountOfDaysParam=$1
     _dataFileParam=$2
     export stochasticQuoteList
@@ -194,7 +222,7 @@ StochasticOfDays() {
     done
 }
 
-StochasticOfDays_NEW() {
+StochasticOfDays() {
     _amountOfDaysParam=$1
     _dataFileParam=$2
     export stochasticQuoteList
