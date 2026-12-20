@@ -47,7 +47,7 @@ MACD_12_26() {
 # EMAverageOfDays function:
 # Input: ${x}
 # Output: averagePriceList is comma separted list
-EMAverageOfDays_OLD() {
+EMAverageOfDays() {
     _amountOfDaysParam=${1}
     _dataFileParam=${2}
     _quotesAsArrayParam=("$@") # all params are in this array!!!
@@ -83,7 +83,7 @@ EMAverageOfDays_OLD() {
     done
 }
 
-EMAverageOfDays() {
+EMAverageOfDays_NEW() {
     _amountOfDaysParam=${1}
     # $2 (Datendatei) wird nicht benutzt; $3 enthält die Kurse als String
     export averagePriceList
@@ -193,7 +193,7 @@ RSIOfDays() {
 # StochasticOfDays function:
 # Input: ${x}
 # Output: stochasticQuoteList is comma separted list, stochasticQuoteList
-StochasticOfDays_OLD() {
+StochasticOfDays() {
     _amountOfDaysParam=$1
     _dataFileParam=$2
     export stochasticQuoteList
@@ -222,7 +222,7 @@ StochasticOfDays_OLD() {
     done
 }
 
-StochasticOfDays() {
+StochasticOfDays_NEW() {
     _amountOfDaysParam=$1
     _dataFileParam=$2
     export stochasticQuoteList
