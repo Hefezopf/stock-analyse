@@ -387,20 +387,20 @@ CalculateTxFee() {
     _piecesParam=$2
     export TX_FEE="1"
 
-    orderValue=$(echo "$_orderrateParam $_piecesParam" | awk '{print ($1 * $2)}')
-    # Float to integer
-    orderValue=${orderValue%.*}
+    # orderValue=$(echo "$_orderrateParam $_piecesParam" | awk '{print ($1 * $2)}')
+    # # Float to integer
+    # orderValue=${orderValue%.*}
 
-    TX_FEE="10"
-    if [ "$orderValue" -gt 25000 ]; then
-        TX_FEE="47"
-    elif [ "$orderValue" -gt 15000 ]; then
-        TX_FEE="30"
-    elif [ "$orderValue" -gt 10000 ]; then
-        TX_FEE="20"
-    elif [ "$orderValue" -gt 5000 ]; then
-        TX_FEE="15"
-    fi
+    # TX_FEE="10"
+    # if [ "$orderValue" -gt 25000 ]; then
+    #     TX_FEE="47"
+    # elif [ "$orderValue" -gt 15000 ]; then
+    #     TX_FEE="30"
+    # elif [ "$orderValue" -gt 10000 ]; then
+    #     TX_FEE="20"
+    # elif [ "$orderValue" -gt 5000 ]; then
+    #     TX_FEE="15"
+    # fi
     TX_FEE="1"
 }
 
