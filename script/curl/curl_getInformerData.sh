@@ -65,7 +65,8 @@ if [[ ! -s "$informerDataFile" ]]; then
     #touch "$informerDataFile"
    # fileSize=$(stat -c %s "$informerDataFile")
    # if [ "$fileSize" -eq "0" ]; then
-        echo "$symbol: Create new file" | tee -a "$informerDataFile"
+      #  echo "$symbol: Create new file" | tee -a "$informerDataFile"
+        Out "$symbol: Create new file" "$informerDataFile"
     fi
   
     lineFromTickerFile=$(grep -m1 -P "^$symbol\t" "$TICKER_NAME_ID_FILE_MEM")
