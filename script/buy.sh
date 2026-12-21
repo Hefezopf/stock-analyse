@@ -158,6 +158,7 @@ rm -rf "$OWN_SYMBOLS_FILE"
 
 # Increment Tx
 count=$(cat "$TRANSACTION_COUNT_FILE")
+#count=$(<"$TRANSACTION_COUNT_FILE") # =$(<" statt =$(cat "
 count=$((count + 1))
 rm -rf "$TRANSACTION_COUNT_FILE"
 echo "$count" >> "$TRANSACTION_COUNT_FILE"

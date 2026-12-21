@@ -48,7 +48,8 @@ WriteTransactionFile() {
         echo "$_lastDateInDataFile" > "$statusFile"
     fi
 
-    statusDate=$(cat "$statusFile")
+   # statusDate=$(cat "$statusFile")
+statusDate=$(<"$statusFile") # =$(<" statt =$(cat "   
     if [ ! "$statusDate" = "$_lastDateInDataFile" ]; then
         echo "$_lastDateInDataFile" > "$statusFile"
         commaListTransaction=$(cut -f 2-90 -d ' ' < "$transactionSymbolLastDateFile")
@@ -89,7 +90,8 @@ WriteAlarmAbbrevXAxisFile() {
         echo "$lastDateInDataFile" > "$statusFile"
     fi
     
-    statusDate=$(cat "$statusFile")
+   # statusDate=$(cat "$statusFile")
+    statusDate=$(<"$statusFile") # =$(<" statt =$(cat "
     if [ ! "$statusDate" = "$lastDateInDataFile" ]; then
         echo "$lastDateInDataFile" > "$statusFile"
         commaListAlarm=$(cut -f 2-100 -d ',' < "$alarmSymbolFile")
@@ -97,7 +99,8 @@ WriteAlarmAbbrevXAxisFile() {
         echo "$commaListAlarm" > "$alarmSymbolFile"
     fi
 
-    alarmStringWithoutFristAlarm=$(cat "$alarmSymbolFile")    
+    #alarmStringWithoutFristAlarm=$(cat "$alarmSymbolFile")
+    alarmStringWithoutFristAlarm=$(<"$alarmSymbolFile") # =$(<" statt =$(cat "
     alarmStringWithoutFristAlarm=${alarmStringWithoutFristAlarm#*,}
     alarmStringWithoutFristAlarm="'',$alarmStringWithoutFristAlarm"
     echo "$alarmStringWithoutFristAlarm" > "$alarmSymbolFile"    
