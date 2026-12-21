@@ -215,7 +215,8 @@ do
     fi
 
     if [ "$isVeryLastAlarm" = true ] || [ "${#lastAlarms}" -gt "$alarmCharactersParam" ] && [ "$vorzeichen" = '+' ]; then # Check if lastAlarms are large enough && if lastAlarms buying values
-        lineFromTickerFile=$(grep -m1 -P "^$symbol\t" "$TICKER_NAME_ID_FILE_MEM")
+        #lineFromTickerFile=$(grep -m1 -P "^$symbol\t" "$TICKER_NAME_ID_FILE_MEM")
+        lineFromTickerFile=$(awk -F '\t' -v s="$symbol" '$1 == s {print; exit}' "$TICKER_NAME_ID_FILE_MEM")
 
         # Market Cap
         marketCapFromFile=$(echo "$lineFromTickerFile" | cut -f 4)

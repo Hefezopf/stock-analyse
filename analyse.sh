@@ -277,7 +277,8 @@ do
 
     echo "<div id='symbolLineId$symbol'>" >> "$OUT_RESULT_FILE" # Sorting
 
-    lineFromTickerFile=$(grep -m1 -P "^$symbol\t" "$TICKER_NAME_ID_FILE_MEM")
+    #lineFromTickerFile=$(grep -m1 -P "^$symbol\t" "$TICKER_NAME_ID_FILE_MEM")
+    lineFromTickerFile=$(awk -F '\t' -v s="$symbol" '$1 == s {print; exit}' "$TICKER_NAME_ID_FILE_MEM")
     symbolName=$(echo "$lineFromTickerFile" | awk 'BEGIN{FS="\t"} {print $2}')
     ID_NOTATION=$(echo "$lineFromTickerFile" | cut -f 3)
 

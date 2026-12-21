@@ -202,7 +202,8 @@ do
         continue
     fi    
 
-    lineFromTickerFile=$(grep -m1 -P "^$symbol\t" "$TICKER_NAME_ID_FILE_MEM")
+    #lineFromTickerFile=$(grep -m1 -P "^$symbol\t" "$TICKER_NAME_ID_FILE_MEM")
+    lineFromTickerFile=$(awk -F '\t' -v s="$symbol" '$1 == s {print; exit}' "$TICKER_NAME_ID_FILE_MEM")
     symbolName=$(echo "$lineFromTickerFile" | cut -f 2)
     ID_NOTATION=$(echo "$lineFromTickerFile" | cut -f 3)
             
@@ -265,7 +266,8 @@ do
         if [ "$vorzeichen" = '+' ]; then # Check if lastAlarm buying values
             if [ "${lastAlarm#*"$recommendedAlarmPatternParam"}" != "$lastAlarm" ] || [ "$isHoldPiecesAndNewLow" = true ]; then # Check if lastAlarm buying values
                 #echo "----------------------> Recommended $symbol $symbolName: $recommendedAlarmPatternParam found in $lastAlarm"
-                lineFromTickerFile=$(grep -m1 -P "^$symbol\t" "$TICKER_NAME_ID_FILE_MEM")
+               # lineFromTickerFile=$(grep -m1 -P "^$symbol\t" "$TICKER_NAME_ID_FILE_MEM")
+                lineFromTickerFile=$(awk -F '\t' -v s="$symbol" '$1 == s {print; exit}' "$TICKER_NAME_ID_FILE_MEM")
                 symbolName=$(echo "$lineFromTickerFile" | cut -f 2)
                 ID_NOTATION=$(echo "$lineFromTickerFile" | cut -f 3)
                 linkBackgroundColor="$WHITE" # default
@@ -605,7 +607,8 @@ echo "<script>var linkMap = new Map();</script>" >> $OUT_SIMULATE_FILE
 echo "<br><button id='buttonOpenAllInTab' style='font-size:large; height: 60px; width: 110px;' type='button' onclick='javascript:doOpenAllInTab()'>Open All</button><br><br>" >> $OUT_SIMULATE_FILE
 for symbol in "${ARRAY_BUY_POS_SIM[@]}"
 do
-    lineFromTickerFile=$(grep -m1 -P "^$symbol\t" "$TICKER_NAME_ID_FILE_MEM")
+   # lineFromTickerFile=$(grep -m1 -P "^$symbol\t" "$TICKER_NAME_ID_FILE_MEM")
+    lineFromTickerFile=$(awk -F '\t' -v s="$symbol" '$1 == s {print; exit}' "$TICKER_NAME_ID_FILE_MEM")
     symbolName=$(echo "$lineFromTickerFile" | cut -f 2)
     ID_NOTATION=$(echo "$lineFromTickerFile" | cut -f 3)
     marketCapFromFile=$(echo "$lineFromTickerFile" | cut -f 4)

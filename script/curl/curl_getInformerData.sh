@@ -69,9 +69,13 @@ if [[ ! -s "$informerDataFile" ]]; then
         Out "$symbol: Create new file" "$informerDataFile"
     fi
   
-    lineFromTickerFile=$(grep -m1 -P "^$symbol\t" "$TICKER_NAME_ID_FILE_MEM")
+    #lineFromTickerFile=$(grep -m1 -P "^$symbol\t" "$TICKER_NAME_ID_FILE_MEM")
+    lineFromTickerFile=$(awk -F '\t' -v s="$symbol" '$1 == s {print; exit}' "$TICKER_NAME_ID_FILE_MEM")
+
     ID_NOTATION=$(echo "$lineFromTickerFile" | awk 'BEGIN{FS="\t"} {print $3}')
-    dataAlreadyThere=$(grep -m1 -P "^$yesterday\t" "$informerDataFile")
+   # dataAlreadyThere=$(grep -m1 -P "^$yesterday\t" "$informerDataFile")
+    dataAlreadyThere=$(awk -F '\t' -v date="$yesterday" '$1 == date {print; exit}' "$informerDataFile")
+#echo "---dataAlreadyThere: $dataAlreadyThere"    
     if { [ -z "$dataAlreadyThere" ]; } then
         asset_type=$(echo "$lineFromTickerFile" | cut -f 9)
         if [ "$asset_type" = 'INDEX' ]; then

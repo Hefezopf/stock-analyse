@@ -48,7 +48,8 @@ coin_TEMP_FILE="$(mktemp -p "$TEMP_DIR")"
 index_TEMP_FILE="$(mktemp -p "$TEMP_DIR")"
 for symbol in $symbolListe
 do
-    lineFromTickerFile=$(grep -m1 -P "^$symbol\t" "$TICKER_NAME_ID_FILE_MEM")
+    #lineFromTickerFile=$(grep -m1 -P "^$symbol\t" "$TICKER_NAME_ID_FILE_MEM")
+    lineFromTickerFile=$(awk -F '\t' -v s="$symbol" '$1 == s {print; exit}' "$TICKER_NAME_ID_FILE_MEM")
     asset_type=$(echo "$lineFromTickerFile" | cut -f 9) #| cut -f
     #asset_type=$(echo "$lineFromTickerFile" | awk 'BEGIN{FS="\t"} {print $9}')
     echo -n .
