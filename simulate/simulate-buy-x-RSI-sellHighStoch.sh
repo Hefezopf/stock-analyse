@@ -203,22 +203,16 @@ do
     fi    
 
     lineFromTickerFile=$(grep -m1 -P "^$symbol\t" "$TICKER_NAME_ID_FILE_MEM")
-
-IFS=$'\x1f' read -r -a tf <<< "${lineFromTickerFile//$'\t'/$'\x1f'}"
-symbolName=${tf[1]};  ID_NOTATION=${tf[2]};  marketCapFromFile=${tf[3]}
-branche=${tf[4]};     kgve=${tf[5]};         dive=${tf[6]}
-asset_type=${tf[8]};  firmenportrait=${tf[9]}; isin=${tf[10]}
-
- #   symbolName=$(echo "$lineFromTickerFile" | cut -f 2)
-  #  ID_NOTATION=$(echo "$lineFromTickerFile" | cut -f 3)
+    symbolName=$(echo "$lineFromTickerFile" | cut -f 2)
+    ID_NOTATION=$(echo "$lineFromTickerFile" | cut -f 3)
             
     Out "" $OUT_SIMULATE_FILE
 
     CreateCmdHyperlink "Simulation" "simulate/out" "$symbol" #"$symbolName"
 
     # Market Cap
-   # marketCapFromFile=$(echo "$lineFromTickerFile" | cut -f 4)
-   # asset_type=$(echo "$lineFromTickerFile" | cut -f 9)
+    marketCapFromFile=$(echo "$lineFromTickerFile" | cut -f 4)
+    asset_type=$(echo "$lineFromTickerFile" | cut -f 9)
     lowMarketCapLinkBackgroundColor="white"
     if [ "$marketCapFromFile" = '?' ] && [ "$asset_type" = 'STOCK' ]; then
         lowMarketCapLinkBackgroundColor="$MOCCASIN" #"rgba(251, 225, 173)"
@@ -272,18 +266,12 @@ asset_type=${tf[8]};  firmenportrait=${tf[9]}; isin=${tf[10]}
             if [ "${lastAlarm#*"$recommendedAlarmPatternParam"}" != "$lastAlarm" ] || [ "$isHoldPiecesAndNewLow" = true ]; then # Check if lastAlarm buying values
                 #echo "----------------------> Recommended $symbol $symbolName: $recommendedAlarmPatternParam found in $lastAlarm"
                 lineFromTickerFile=$(grep -m1 -P "^$symbol\t" "$TICKER_NAME_ID_FILE_MEM")
-
-IFS=$'\x1f' read -r -a tf <<< "${lineFromTickerFile//$'\t'/$'\x1f'}"
-symbolName=${tf[1]};  ID_NOTATION=${tf[2]};  marketCapFromFile=${tf[3]}
-branche=${tf[4]};     kgve=${tf[5]};         dive=${tf[6]}
-asset_type=${tf[8]};  firmenportrait=${tf[9]}; isin=${tf[10]}
-
-              #  symbolName=$(echo "$lineFromTickerFile" | cut -f 2)
-              #  ID_NOTATION=$(echo "$lineFromTickerFile" | cut -f 3)
+                symbolName=$(echo "$lineFromTickerFile" | cut -f 2)
+                ID_NOTATION=$(echo "$lineFromTickerFile" | cut -f 3)
                 linkBackgroundColor="$WHITE" # default
                 # Market Cap
-              #  marketCapFromFile=$(echo "$lineFromTickerFile" | cut -f 4)
-              #  asset_type=$(echo "$lineFromTickerFile" | cut -f 9)
+                marketCapFromFile=$(echo "$lineFromTickerFile" | cut -f 4)
+                asset_type=$(echo "$lineFromTickerFile" | cut -f 9)
                 if [ "$marketCapFromFile" = '?' ] && [ "$asset_type" = 'STOCK' ]; then # lowMarketCap 
                     linkBackgroundColor="$MOCCASIN" #"rgba(251, 225, 173)"
                 fi            
@@ -618,16 +606,10 @@ echo "<br><button id='buttonOpenAllInTab' style='font-size:large; height: 60px; 
 for symbol in "${ARRAY_BUY_POS_SIM[@]}"
 do
     lineFromTickerFile=$(grep -m1 -P "^$symbol\t" "$TICKER_NAME_ID_FILE_MEM")
-
-IFS=$'\x1f' read -r -a tf <<< "${lineFromTickerFile//$'\t'/$'\x1f'}"
-symbolName=${tf[1]};  ID_NOTATION=${tf[2]};  marketCapFromFile=${tf[3]}
-branche=${tf[4]};     kgve=${tf[5]};         dive=${tf[6]}
-asset_type=${tf[8]};  firmenportrait=${tf[9]}; isin=${tf[10]}
-
-  #  symbolName=$(echo "$lineFromTickerFile" | cut -f 2)
-  #  ID_NOTATION=$(echo "$lineFromTickerFile" | cut -f 3)
-  #  marketCapFromFile=$(echo "$lineFromTickerFile" | cut -f 4)
-  #  asset_type=$(echo "$lineFromTickerFile" | cut -f 9)
+    symbolName=$(echo "$lineFromTickerFile" | cut -f 2)
+    ID_NOTATION=$(echo "$lineFromTickerFile" | cut -f 3)
+    marketCapFromFile=$(echo "$lineFromTickerFile" | cut -f 4)
+    asset_type=$(echo "$lineFromTickerFile" | cut -f 9)
     lowMarketCapLinkBackgroundColor="white"
     if [ "$marketCapFromFile" = '?' ] && [ "$asset_type" = 'STOCK' ]; then
         lowMarketCapLinkBackgroundColor="$MOCCASIN" #"rgba(251, 225, 173)"
