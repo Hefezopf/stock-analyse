@@ -98,7 +98,8 @@ do
                 echo "Warning: '$symbol' value NOT a integer number! Taking value from yesterday."
                 value=$(head -1 "$informerDataFile" | cut -f 2)
             fi
-            echo "$symbol: $ID_NOTATION;$yesterday;$value€"
+#            echo "$symbol:$ID_NOTATION;$yesterday;$value€"
+            echo "$symbol:$yesterday;$value€"
             numOfLines=$(awk 'END { print NR }' "$informerDataFile")
             numOfLinesToFill=$((101 - numOfLines))
             while [ "$numOfLinesToFill" -gt 0 ]; do
