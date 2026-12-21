@@ -354,12 +354,17 @@ CreateCmdHyperlink() {
 
 # Out function:
 # Write to console and file
-Out() {
+Out_OLD() {
     _textParam=$1
     _outFileParam=$2
 
     echo -e "$_textParam" | tee -a "$_outFileParam"
     echo "<br>" >> "$_outFileParam"
+}
+
+Out() {
+    printf '%b\n' "$1"                  # Konsole, wie echo -e
+    printf '%b\n<br>\n' "$1" >> "$2"    # Datei: Text und <br> in einem Schreibvorgang
 }
 
 # CalculateTxFee function:
