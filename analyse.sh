@@ -278,8 +278,14 @@ do
     echo "<div id='symbolLineId$symbol'>" >> "$OUT_RESULT_FILE" # Sorting
 
     lineFromTickerFile=$(grep -m1 -P "^$symbol\t" "$TICKER_NAME_ID_FILE_MEM")
-    symbolName=$(echo "$lineFromTickerFile" | awk 'BEGIN{FS="\t"} {print $2}')
-    ID_NOTATION=$(echo "$lineFromTickerFile" | cut -f 3)
+
+IFS=$'\x1f' read -r -a tf <<< "${lineFromTickerFile//$'\t'/$'\x1f'}"
+symbolName=${tf[1]};  ID_NOTATION=${tf[2]};  marketCapFromFile=${tf[3]}
+branche=${tf[4]};     kgve=${tf[5]};         dive=${tf[6]}
+asset_type=${tf[8]};  firmenportrait=${tf[9]}; isin=${tf[10]}
+
+   # symbolName=$(echo "$lineFromTickerFile" | awk 'BEGIN{FS="\t"} {print $2}')
+  #  ID_NOTATION=$(echo "$lineFromTickerFile" | cut -f 3)
 
     # Curl and write Line to TICKER_NAME_ID_FILE. When new symbols: Delay of 14 seconds because of REST API restrictions.
     # Only reduced amount of requests per minute to "openfigi" (About 6 requests per minute).
@@ -306,7 +312,7 @@ do
         asset_type="?"
     fi
 
-    isin=$(echo "$lineFromTickerFile" | cut -f 11)
+  #  isin=$(echo "$lineFromTickerFile" | cut -f 11)
     
     # Get stock data
     echo ""
@@ -466,7 +472,7 @@ do
     if [ "$fileSize" -gt 200 ]; then
 
         # Market Cap
-        marketCapFromFile=$(echo "$lineFromTickerFile" | cut -f 4)
+      #  marketCapFromFile=$(echo "$lineFromTickerFile" | cut -f 4)
         lowMarketCapLinkBackgroundColor="white"
         if [ "$marketCapFromFile" = '?' ] && [ "$asset_type" = 'STOCK' ]; then
             lowMarketCapLinkBackgroundColor="$MOCCASIN" #"rgba(251, 225, 173)"
@@ -692,15 +698,15 @@ do
 
         if [ "$asset_type" = 'STOCK' ] || [ "$asset_type" = 'INDEX' ]; then
             # KGVe
-            kgve=$(echo "$lineFromTickerFile" | cut -f 6)          
+        #    kgve=$(echo "$lineFromTickerFile" | cut -f 6)          
             echo "<span style='font-size:$FONT_SIZE_DETAIL'>KGV&nbsp;$kgve&nbsp;&nbsp;</span>"
             # DIVe
-            dive=$(echo "$lineFromTickerFile" | cut -f 7)
+       #     dive=$(echo "$lineFromTickerFile" | cut -f 7)
             echo "<span style='font-size:$FONT_SIZE_DETAIL'>DIV&nbsp;$dive%&nbsp;</span>&nbsp;"
 
             # Branche und Firmenportrait Tooltip
-            branche=$(echo "$lineFromTickerFile" | cut -f 5)
-            firmenportrait=$(echo "$lineFromTickerFile" | cut -f 10)
+      #      branche=$(echo "$lineFromTickerFile" | cut -f 5)
+      #      firmenportrait=$(echo "$lineFromTickerFile" | cut -f 10)
 
             # Country Flag         
             if [ ! "$isin" ] ; then
