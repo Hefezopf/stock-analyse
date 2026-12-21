@@ -60,9 +60,11 @@ do
     symbol="${symbol^^}" # all uppercase
 
     informerDataFile="$DATA_INFORMER_DIR/$symbol.txt"
-    touch "$informerDataFile"
-    fileSize=$(stat -c %s "$informerDataFile")
-    if [ "$fileSize" -eq "0" ]; then
+
+if [[ ! -s "$informerDataFile" ]]; then    
+    #touch "$informerDataFile"
+   # fileSize=$(stat -c %s "$informerDataFile")
+   # if [ "$fileSize" -eq "0" ]; then
         echo "$symbol: Create new file" | tee -a "$informerDataFile"
     fi
   
