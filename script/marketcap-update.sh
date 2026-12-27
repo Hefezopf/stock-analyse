@@ -223,6 +223,9 @@ do
   fi
 done
 
+echo ""
+echo "============================"
+
 if [ "$marketkapWarningSymbols" ]; then
     echo ""
     echo "Symbols with Market Cap Warning: marketkapWarningSymbols=$marketkapWarningSymbols"
