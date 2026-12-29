@@ -1,5 +1,44 @@
 TODO:
 -----
+Token löschen und ….
+function openWorkflow(file, text) {
+    if (confirm(text + '\n\nWorkflow auf GitHub öffnen?')) {
+        window.open('https://github.com/Hefezopf/stock-analyse/actions/workflows/' + file,
+            '_blank', 'noopener,noreferrer');
+    }
+}
+
+function curlBuy(symbolParam, price, pieces) {
+    if (!symbolParam || !price || !pieces) {
+        alert('Error: Symbol, Pieces or Price not set!');
+        return;
+    }
+    openWorkflow('buy.workflow.yml',
+        'SYMBOL: ' + symbolParam.trim() +
+        '\nPIECES: ' + pieces.replace('.', '') +
+        '\nPRICE: ' + parseFloat(price.replace(',', '.')).toFixed(2));
+}
+
+function curlSell(symbolParam, stockPiecesParam, sellPriceParam) {
+    if (stockPiecesParam === '?' && symbolParam.charAt(0) !== '*') {
+        alert('Error: Stock Symbol not in portfolio!');
+        return;
+    }
+    if (!sellPriceParam) {
+        alert('Error: Price not set!');
+        return;
+    }
+    var owned = document.getElementById('stocksPiecesId');
+    if (owned) {
+        var input = document.getElementById('buyingSectionInputPiecesBuy');
+        stockPiecesParam = (input && input.value) || owned.innerHTML;
+    }
+    openWorkflow('sell.workflow.yml',
+        'SYMBOL: ' + trimOwnChar(symbolParam) +
+        '\nSELL_PIECES: ' + stockPiecesParam +
+        '\nSELL_PRICE: ' + parseFloat(sellPriceParam.replace(',', '.')).toFixed(2));
+}
+
 
 KI hier
 curl_getInformerData.sh
