@@ -262,7 +262,8 @@ summe=$(echo "$priceFromFile" | awk '{s += $1;} END {print s;}')
 LC_ALL=en_US.UTF-8
 dayOfYearNum=$(date +%j)
 estGainEndOfYear=$(echo "$summe $dayOfYearNum" | awk '{print $1 * 365 / $2}')
-initialBalanceStartOfYear=1850000 # 2026
+#initialBalanceStartOfYear=1850000 # 2026
+initialBalanceStartOfYear=2200000 # 2027
 estBalanceEndOfYear=$(echo "$estGainEndOfYear $initialBalanceStartOfYear" | awk '{print $1 + $2}')
 estGainEndOfYear=$(printf "%'.f" "$estGainEndOfYear")
 summe=$(printf "%'.f" "$summe")
